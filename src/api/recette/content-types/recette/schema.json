@@ -1,0 +1,61 @@
+{
+  "kind": "collectionType",
+  "collectionName": "recettes",
+  "info": {
+    "singularName": "recette",
+    "pluralName": "recettes",
+    "displayName": "Recette"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "Titre": {
+      "type": "string"
+    },
+    "Slug": {
+      "type": "uid",
+      "targetField": "Titre"
+    },
+    "Image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "Ingredients": {
+      "type": "blocks"
+    },
+    "Etapes": {
+      "type": "blocks"
+    },
+    "commentaires": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::commentaire.commentaire",
+      "mappedBy": "recette"
+    },
+    "Categorie": {
+      "type": "enumeration",
+      "enum": [
+        "Entrée ",
+        "Plat principal",
+        "Sucré",
+        "Les Bases",
+        "Tout"
+      ]
+    },
+    "Temps": {
+      "type": "string"
+    },
+    "EnAvant": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}
